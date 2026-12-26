@@ -1,0 +1,7 @@
+# interdit l'exécution de scripts dans les uploads
+php_flag engine off
+<FilesMatch "\.(php|phtml|phar|cgi|pl)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
