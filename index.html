@@ -67,17 +67,33 @@
   /* phone */
   .phone-stage{position:relative;justify-self:center;width:min(300px,78vw)}
   .phone{position:relative;width:100%;aspect-ratio:9/19.3;border-radius:40px;background:linear-gradient(155deg,#1b2a24,#0a120e);padding:11px;box-shadow:0 50px 90px -34px rgba(10,60,45,.7),0 0 0 1px rgba(255,255,255,.04)}
-  .phone .screen{height:100%;border-radius:30px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
-  .ph-top{background:linear-gradient(140deg,var(--brand),var(--brand-d));color:#fff;padding:26px 18px 20px}
-  .ph-top .row{display:flex;align-items:center;gap:8px;font-size:12px;opacity:.9}
-  .ph-top .big{font-family:var(--fa);font-weight:700;font-size:34px;letter-spacing:-.5px;margin:7px 0 2px}
-  .ph-chips{display:flex;gap:8px;margin-top:14px}
-  .ph-chips div{flex:1;background:rgba(255,255,255,.14);border-radius:12px;padding:9px 10px}
-  .ph-chips .k{font-size:9.5px;opacity:.85}.ph-chips .v{font-family:var(--fa);font-weight:700;font-size:14px;margin-top:2px}
-  .ph-body{padding:14px;display:flex;flex-direction:column;gap:10px}
-  .ph-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 13px;display:flex;align-items:center;gap:10px;font-size:12.5px;box-shadow:var(--sh-sm)}
-  .ph-ic{width:30px;height:30px;border-radius:9px;background:var(--brand-l);display:grid;place-items:center;flex:none;font-size:15px}
-  .ph-card .muted{color:var(--ink-soft);font-size:11px}
+  .phone .screen{height:100%;border-radius:30px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;font-family:var(--fb)}
+  .ph-head{background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;padding:15px 12px;display:flex;align-items:center;gap:8px}
+  .ph-logo{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+  .ph-head .nm{font-weight:700;font-size:14px;line-height:1.15}
+  .ph-head .sb{font-size:10px;opacity:.85}
+  .ph-head .ic{width:27px;height:27px;border-radius:8px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:12px;position:relative;flex:none}
+  .ph-head .badge{position:absolute;top:-4px;right:-4px;background:#e35d4f;color:#fff;font-size:8px;font-weight:700;width:15px;height:15px;border-radius:50%;display:grid;place-items:center}
+  .ph-scroll{padding:11px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+  .ph-sync{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:10.5px;color:var(--brand-d);display:flex;align-items:center;gap:7px;font-weight:500}
+  .ph-hero{background:linear-gradient(150deg,var(--brand-2),var(--brand-d));color:#fff;border-radius:15px;padding:13px}
+  .ph-hero .l{font-size:10px;opacity:.9}
+  .ph-hero .big{font-family:var(--fa);font-weight:700;font-size:28px;letter-spacing:-.5px;margin:2px 0}
+  .ph-hero .sub{font-size:9.5px;opacity:.85}
+  .ph-hero .ch{display:flex;gap:8px;margin-top:11px}
+  .ph-hero .ch>div{flex:1;background:rgba(255,255,255,.16);border-radius:11px;padding:8px 10px}
+  .ph-hero .ch .k{font-size:9px;opacity:.85}.ph-hero .ch .v{font-family:var(--fa);font-weight:700;font-size:13px;margin-top:1px}
+  .ph-cardw{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:11px 12px;box-shadow:var(--sh-sm)}
+  .ph-cardw .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .ph-eye{font-size:9px;font-weight:700;letter-spacing:.05em;color:var(--ink-soft)}
+  .ph-pill{font-size:9px;font-weight:700;color:var(--brand-d);background:var(--brand-l);padding:3px 7px;border-radius:999px}
+  .ph-alert{background:var(--surface);border:1px solid var(--line);border-left:3px solid #e35d4f;border-radius:13px;padding:11px 12px;box-shadow:var(--sh-sm)}
+  .ph-alert .tag{display:inline-block;font-size:9px;font-weight:700;color:#c0392b;background:#fdecea;padding:3px 8px;border-radius:999px}
+  .ph-alert .li{font-size:10.5px;color:var(--ink-soft);margin-top:6px;line-height:1.55}
+  .ph-tabs{margin-top:auto;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px 10px}
+  .ph-tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:7.5px;color:var(--ink-soft)}
+  .ph-tab.on{color:var(--brand-d);font-weight:700}
+  .ph-tab .d{font-size:14px;line-height:1}
   .float{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 14px;box-shadow:var(--sh);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
   .float .d{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}
   .float.a{top:54px;left:-8px}.float.b{bottom:78px;right:-8px}
@@ -200,22 +216,44 @@
       </div>
     </div>
     <div class="phone-stage">
-      <div class="float a"><span class="d" style="background:var(--brand)">🥚</span> +438 œufs aujourd'hui</div>
-      <div class="float b"><span class="d" style="background:var(--amber)">🔔</span> Stock de maïs bas</div>
       <div class="phone"><div class="screen">
-        <div class="ph-top">
-          <div class="row">Production du jour · Ferme ASORAS</div>
-          <div class="big">438 œufs</div>
-          <div class="row">Taux de ponte 87,6 %</div>
-          <div class="ph-chips">
-            <div><div class="k">Solde du mois</div><div class="v">1 240 000 F</div></div>
-            <div><div class="k">Œufs en stock</div><div class="v">3 240</div></div>
+        <div class="ph-head">
+          <span class="ph-logo"><svg width="17" height="17" viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="6.2" ry="8" fill="#fff"/><circle cx="12" cy="13" r="3" fill="none" stroke="#0a5a42" stroke-width="2.6"/></svg></span>
+          <div style="flex:1"><div class="nm">Ferme ASORAS</div><div class="sb">Admin · Cotonou</div></div>
+          <span class="ic">✦</span>
+          <span class="ic">🔔<span class="badge">3</span></span>
+        </div>
+        <div class="ph-scroll">
+          <div class="ph-sync">☁ Synchronisé · il y a 2 min</div>
+          <div class="ph-hero">
+            <div class="l">Production du jour</div>
+            <div class="big">438 œufs</div>
+            <div class="sub">Taux de ponte 87,6 % · 12 840 ce mois</div>
+            <div class="ch">
+              <div><div class="k">Solde net</div><div class="v">1,24 M F</div></div>
+              <div><div class="k">Poules</div><div class="v">500</div></div>
+            </div>
+          </div>
+          <div class="ph-cardw">
+            <div class="top"><span class="ph-eye">PRODUCTION · 7 JOURS</span><span class="ph-pill">+8 %</span></div>
+            <svg viewBox="0 0 260 54" style="width:100%;height:44px;display:block" preserveAspectRatio="none">
+              <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12936c" stop-opacity=".26"/><stop offset="1" stop-color="#12936c" stop-opacity="0"/></linearGradient></defs>
+              <path d="M8,40 L48,34 L88,37 L128,26 L168,30 L208,20 L250,14 L250,54 L8,54 Z" fill="url(#pg)"/>
+              <polyline points="8,40 48,34 88,37 128,26 168,30 208,20 250,14" fill="none" stroke="#12936c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="250" cy="14" r="3.4" fill="#12936c"/>
+            </svg>
+          </div>
+          <div class="ph-alert">
+            <span class="tag">2 alertes stock</span>
+            <div class="li">Maïs concassé — 18 kg restants<br>Vitamines B — 2 boîtes restantes</div>
           </div>
         </div>
-        <div class="ph-body">
-          <div class="ph-card"><span class="ph-ic">📦</span><div><div>Maïs concassé</div><div class="muted">18 kg · seuil atteint</div></div></div>
-          <div class="ph-card"><span class="ph-ic">💰</span><div><div>Vente — 2 000 œufs</div><div class="muted">+300 000 F · reçu joint</div></div></div>
-          <div class="ph-card"><span class="ph-ic">👥</span><div><div>Fiche de paie — Koffi</div><div class="muted">Net 57 840 F</div></div></div>
+        <div class="ph-tabs">
+          <div class="ph-tab on"><span class="d">🏠</span>Accueil</div>
+          <div class="ph-tab"><span class="d">🥚</span>Production</div>
+          <div class="ph-tab"><span class="d">📦</span>Stocks</div>
+          <div class="ph-tab"><span class="d">💰</span>Finances</div>
+          <div class="ph-tab"><span class="d">🔔</span>Rappels</div>
         </div>
       </div></div>
     </div>
