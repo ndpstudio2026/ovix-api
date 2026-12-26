@@ -16,8 +16,9 @@ class AuthController {
     $trial = (int)App::config('app')['trial_days'];
     $fid = Db::insert("INSERT INTO fermes (nom,lieu,poules,subscription_end) VALUES (?,?,?, DATE_ADD(CURDATE(), INTERVAL ? DAY))",
       [$ferme, $b['lieu'] ?? null, (int)($b['poules'] ?? 0), $trial]);
-    Db::insert("INSERT INTO users (nom,email,pass_hash,role,ferme_id) VALUES (?,?,?,?,?)",
+    $uid = Db::insert("INSERT INTO users (nom,email,pass_hash,role,ferme_id) VALUES (?,?,?,?,?)",
       [$gerant, $email, password_hash($pass, PASSWORD_DEFAULT), 'admin', $fid]);
+    Db::q("UPDATE fermes SET owner_id=? WHERE id=?", [$uid, $fid]);
     Db::insert("INSERT INTO notifications (ferme_id,message,type) VALUES (?,?,?)",
       [$fid, "Bienvenue sur Ovix ! Votre essai gratuit de $trial jours a démarré.", 'success']);
     Http::json(['ok' => true, 'essaiJours' => $trial, 'email' => $email]);

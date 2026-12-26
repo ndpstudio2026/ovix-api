@@ -17,6 +17,7 @@ class Router {
       'dashboard'     => \App\Controllers\DashboardController::class,
       'production'    => \App\Controllers\ProductionController::class,
       'ventes'        => \App\Controllers\VentesController::class,
+      'fermes'        => \App\Controllers\FermesController::class,
       'stocks'        => \App\Controllers\StocksController::class,
       'finances'      => \App\Controllers\FinancesController::class,
       'rappels'       => \App\Controllers\RappelsController::class,
