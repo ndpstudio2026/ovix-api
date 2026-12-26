@@ -1,8 +1,10 @@
 RewriteEngine On
-# toutes les requêtes /api/* passent par index.php
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.php [QSA,L]
-# protéger uploads de l'exécution PHP
-<FilesMatch "\.(php|phtml|php3|php4|php5|phps)$">
-</FilesMatch>
+
+# Page de présentation à la racine, API sous /api
+DirectoryIndex index.html index.php
+
+# Toutes les requêtes /api/* passent par le routeur PHP
+RewriteRule ^api(/.*)?$ index.php [QSA,L]
+
+# Interdire l'accès au dépôt Git
+RedirectMatch 404 /\.git

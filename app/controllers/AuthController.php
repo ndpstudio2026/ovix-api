@@ -1,7 +1,27 @@
 <?php
 namespace App\Controllers;
-use App\Core\{Db, Http, Auth, Sub};
+use App\Core\{Db, Http, Auth, Sub, App};
 class AuthController {
+  // POST /auth/signup { nom, email, password, ferme, lieu?, poules? } — inscription libre-service
+  public function postSignup($id = null): void {
+    $b = Http::body();
+    $email = strtolower(trim($b['email'] ?? ''));
+    $pass = (string)($b['password'] ?? '');
+    $gerant = trim($b['nom'] ?? '');
+    $ferme = trim($b['ferme'] ?? '');
+    if (!$email || !$pass || !$gerant || !$ferme) Http::error('Veuillez remplir tous les champs requis');
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) Http::error('Email invalide');
+    if (strlen($pass) < 6) Http::error('Mot de passe trop court (6 caractères minimum)');
+    if (Db::val("SELECT id FROM users WHERE email=?", [$email])) Http::error('Un compte existe déjà avec cet email');
+    $trial = (int)App::config('app')['trial_days'];
+    $fid = Db::insert("INSERT INTO fermes (nom,lieu,poules,subscription_end) VALUES (?,?,?, DATE_ADD(CURDATE(), INTERVAL ? DAY))",
+      [$ferme, $b['lieu'] ?? null, (int)($b['poules'] ?? 0), $trial]);
+    Db::insert("INSERT INTO users (nom,email,pass_hash,role,ferme_id) VALUES (?,?,?,?,?)",
+      [$gerant, $email, password_hash($pass, PASSWORD_DEFAULT), 'admin', $fid]);
+    Db::insert("INSERT INTO notifications (ferme_id,message,type) VALUES (?,?,?)",
+      [$fid, "Bienvenue sur Ovix ! Votre essai gratuit de $trial jours a démarré.", 'success']);
+    Http::json(['ok' => true, 'essaiJours' => $trial, 'email' => $email]);
+  }
   // POST /auth/login { email, password }
   public function postLogin($id = null): void {
     $b = Http::body();
