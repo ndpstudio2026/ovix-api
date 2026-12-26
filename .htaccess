@@ -3,6 +3,9 @@ RewriteEngine On
 # Page de présentation à la racine, API sous /api
 DirectoryIndex index.html index.php
 
+# URL propre pour la politique de confidentialité
+RewriteRule ^confidentialite/?$ confidentialite.html [L]
+
 # Toutes les requêtes /api/* passent par le routeur PHP
 RewriteRule ^api(/.*)?$ index.php [QSA,L]
 
