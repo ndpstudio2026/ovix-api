@@ -4,202 +4,352 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Ovix — L'aviculture connectée et performante</title>
-<meta name="description" content="Ovix : l'application de gestion d'élevage avicole. Production, stocks, finances, équipe et paie, le tout dans votre poche. 14 jours d'essai gratuit." />
+<meta name="description" content="Ovix : l'application qui gère toute votre ferme avicole — production, stocks, finances, équipe et paie. 14 jours d'essai gratuit, puis 5 000 FCFA/mois par ferme." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
 <style>
+  /* ===== Système de design Ovix ===== */
   :root{
-    --brand:#12936c; --brand-d:#0a5a42; --brand-2:#17a87d; --brand-l:#e3f3ec;
-    --ink:#12241c; --ink-soft:#4a5b53; --bg:#f3f7f5; --surface:#fff; --line:#e4ece8;
-    --amber:#c98a2b; --radius:18px; --sh:0 20px 40px -24px rgba(10,60,45,.4);
+    --brand:#12936c; --brand-d:#0a5a42; --brand-2:#1cb584; --brand-l:#e6f4ee;
+    --ink:#0f1f18; --ink-soft:#4e6058; --ink-faint:#8599901a;
+    --bg:#f5f8f6; --surface:#ffffff; --sunken:#eef4f0; --line:#e4ece8;
+    --amber:#d99022; --gold:#f2c94c;
+    --radius:20px; --radius-lg:28px;
+    --sh-sm:0 2px 10px -4px rgba(10,60,45,.18);
+    --sh:0 24px 50px -28px rgba(10,60,45,.45);
+    --sh-brand:0 20px 44px -20px rgba(18,147,108,.6);
     --fd:'Bricolage Grotesque',system-ui,sans-serif; --fa:'Sora',system-ui,sans-serif; --fb:'Inter',system-ui,sans-serif;
+    --maxw:1120px;
   }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-    --ink:#eaf3ef; --ink-soft:#a7bcb2; --bg:#0d1512; --surface:#15201b; --line:#243029; --brand-l:#13342a; color-scheme:dark;
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+    --ink:#eaf4ef; --ink-soft:#9fb4ab; --bg:#0b1310; --surface:#121d18; --sunken:#17231d; --line:#223029; --brand-l:#123228; color-scheme:dark;
+    --sh:0 24px 50px -28px rgba(0,0,0,.6);
   }}
-  *{box-sizing:border-box;margin:0}
-  body{font-family:var(--fb);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
-  a{color:inherit}
-  /* header */
-  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;gap:12px;padding:14px 0}
-  .brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:800;font-size:19px;letter-spacing:-.02em}
-  .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,var(--brand-2),var(--brand-d));display:grid;place-items:center;flex:none}
-  .nav .cta{margin-left:auto}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:var(--fb);font-weight:600;font-size:15px;
-    padding:12px 20px;border-radius:12px;background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;box-shadow:var(--sh);text-decoration:none;transition:transform .12s}
-  .btn:active{transform:translateY(1px)}
-  .btn.sec{background:var(--surface);color:var(--brand-d);border:1.5px solid var(--line);box-shadow:none}
-  .btn.ghost{background:transparent;color:var(--ink);box-shadow:none;padding:10px 14px}
-  /* hero */
-  .hero{padding:64px 0 36px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-  .eyebrow{display:inline-block;font-family:var(--fa);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-d);background:var(--brand-l);padding:6px 12px;border-radius:999px;margin-bottom:18px}
-  h1{font-family:var(--fd);font-weight:800;font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
-  .lead{font-size:18px;color:var(--ink-soft);margin-top:18px;max-width:46ch}
-  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-  .trust{margin-top:18px;font-size:13px;color:var(--ink-soft)}
-  /* phone mock */
-  .phone{justify-self:center;width:260px;aspect-ratio:9/19;border-radius:34px;background:linear-gradient(150deg,var(--brand-2),var(--brand-d));
-    padding:12px;box-shadow:0 40px 70px -30px rgba(10,60,45,.6);position:relative}
-  .phone .screen{height:100%;border-radius:24px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
-  .phone .top{background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;padding:20px 16px 16px}
-  .phone .big{font-family:var(--fa);font-weight:700;font-size:30px;margin-top:4px}
-  .phone .k{font-size:11px;opacity:.9}
-  .phone .body{padding:14px;display:flex;flex-direction:column;gap:10px}
-  .phone .card{background:var(--bg);border-radius:12px;padding:11px 13px;font-size:12px;display:flex;align-items:center;gap:9px}
-  .dot{width:26px;height:26px;border-radius:8px;background:var(--brand-l);display:grid;place-items:center;flex:none}
-  /* features */
-  section{padding:46px 0}
-  .sec-h{font-family:var(--fd);font-weight:800;font-size:clamp(24px,4vw,32px);letter-spacing:-.02em;text-align:center}
-  .sec-sub{text-align:center;color:var(--ink-soft);margin-top:8px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
-  .feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-  .feat .ic{width:42px;height:42px;border-radius:12px;background:var(--brand-l);color:var(--brand-d);display:grid;place-items:center;margin-bottom:14px;font-size:20px}
-  .feat h3{font-family:var(--fa);font-weight:600;font-size:17px;margin-bottom:6px}
-  .feat p{font-size:14px;color:var(--ink-soft)}
-  /* signup */
-  #inscription{background:linear-gradient(160deg,var(--brand-d),#073d2d);color:#fff;border-radius:28px;padding:40px;margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-  #inscription h2{font-family:var(--fd);font-weight:800;font-size:30px;letter-spacing:-.02em}
-  #inscription .pts{margin-top:18px;display:flex;flex-direction:column;gap:10px;font-size:15px;opacity:.95}
-  #inscription .pts div{display:flex;gap:10px;align-items:flex-start}
-  .form{background:var(--surface);color:var(--ink);border-radius:20px;padding:24px;box-shadow:var(--sh)}
-  .form label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin:12px 0 5px}
-  .form input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:11px;font-family:var(--fb);font-size:15px;background:var(--bg);color:var(--ink)}
-  .form input:focus{outline:none;border-color:var(--brand)}
-  .row{display:flex;gap:10px}.row>div{flex:1}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--fb);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;font-family:var(--fb);font-weight:600;font-size:15px;
+    padding:14px 24px;border-radius:14px;background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;box-shadow:var(--sh-brand);transition:transform .14s ease,box-shadow .14s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.sec{background:var(--surface);color:var(--brand-d);border:1.5px solid var(--line);box-shadow:var(--sh-sm)}
+  .btn.lg{padding:16px 30px;font-size:16px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--fa);font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-d);background:var(--brand-l);padding:7px 14px;border-radius:999px}
+
+  /* ===== Header ===== */
+  header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.3) blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;padding:15px 0}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--fd);font-weight:800;font-size:21px;letter-spacing:-.02em}
+  .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--brand-2),var(--brand-d));display:grid;place-items:center;flex:none;box-shadow:var(--sh-brand)}
+  .nav-links{margin-left:auto;display:flex;align-items:center;gap:26px}
+  .nav-links a.lnk{font-weight:500;font-size:14.5px;color:var(--ink-soft)}
+  .nav-links a.lnk:hover{color:var(--ink)}
+  @media (max-width:760px){.nav-links a.lnk{display:none}.nav .btn{padding:11px 16px;font-size:14px}.brand{font-size:19px}.hero{padding-top:44px}}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;padding:70px 0 40px}
+  .hero::before{content:"";position:absolute;inset:-10% -20% auto;height:560px;z-index:-1;
+    background:radial-gradient(60% 70% at 20% 10%,rgba(28,181,132,.18),transparent 60%),radial-gradient(50% 60% at 90% 0%,rgba(242,201,76,.12),transparent 55%)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  h1{font-family:var(--fd);font-weight:800;font-size:clamp(36px,5.6vw,58px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance;margin:20px 0}
+  h1 .hl{color:var(--brand-d);position:relative;white-space:nowrap}
+  h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:var(--gold);opacity:.4;border-radius:4px;z-index:-1}
+  .lead{font-size:18.5px;color:var(--ink-soft);max-width:48ch}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+  .trust{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;color:var(--ink-soft)}
+  .trust b{color:var(--ink);font-weight:600}
+  .trust .sep{width:4px;height:4px;border-radius:50%;background:var(--line)}
+
+  /* phone */
+  .phone-stage{position:relative;justify-self:center;width:min(300px,78vw)}
+  .phone{position:relative;width:100%;aspect-ratio:9/19.3;border-radius:40px;background:linear-gradient(155deg,#1b2a24,#0a120e);padding:11px;box-shadow:0 50px 90px -34px rgba(10,60,45,.7),0 0 0 1px rgba(255,255,255,.04)}
+  .phone .screen{height:100%;border-radius:30px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+  .ph-top{background:linear-gradient(140deg,var(--brand),var(--brand-d));color:#fff;padding:26px 18px 20px}
+  .ph-top .row{display:flex;align-items:center;gap:8px;font-size:12px;opacity:.9}
+  .ph-top .big{font-family:var(--fa);font-weight:700;font-size:34px;letter-spacing:-.5px;margin:7px 0 2px}
+  .ph-chips{display:flex;gap:8px;margin-top:14px}
+  .ph-chips div{flex:1;background:rgba(255,255,255,.14);border-radius:12px;padding:9px 10px}
+  .ph-chips .k{font-size:9.5px;opacity:.85}.ph-chips .v{font-family:var(--fa);font-weight:700;font-size:14px;margin-top:2px}
+  .ph-body{padding:14px;display:flex;flex-direction:column;gap:10px}
+  .ph-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 13px;display:flex;align-items:center;gap:10px;font-size:12.5px;box-shadow:var(--sh-sm)}
+  .ph-ic{width:30px;height:30px;border-radius:9px;background:var(--brand-l);display:grid;place-items:center;flex:none;font-size:15px}
+  .ph-card .muted{color:var(--ink-soft);font-size:11px}
+  .float{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 14px;box-shadow:var(--sh);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+  .float .d{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}
+  .float.a{top:54px;left:-8px}.float.b{bottom:78px;right:-8px}
+  @media (max-width:920px){.hero-grid{grid-template-columns:1fr;gap:30px}.phone-stage{order:-1}.float.a{left:-6px}.float.b{right:-6px}.lead{max-width:none}}
+
+  /* ===== bandeau stats ===== */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0 10px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center;box-shadow:var(--sh-sm)}
+  .stat .n{font-family:var(--fd);font-weight:800;font-size:28px;color:var(--brand-d);letter-spacing:-.02em}
+  .stat .l{font-size:13px;color:var(--ink-soft);margin-top:3px}
+  @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  section{padding:64px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 40px}
+  .sec-head h2{font-family:var(--fd);font-weight:800;font-size:clamp(27px,4vw,38px);letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+  .sec-head p{color:var(--ink-soft);margin-top:12px;font-size:17px}
+
+  /* ===== features ===== */
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .15s,box-shadow .15s}
+  .feat:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+  .feat .ic{width:46px;height:46px;border-radius:13px;background:linear-gradient(140deg,var(--brand-l),#d4ece1);color:var(--brand-d);display:grid;place-items:center;margin-bottom:16px;font-size:22px}
+  .feat h3{font-family:var(--fa);font-weight:600;font-size:18px;margin-bottom:7px}
+  .feat p{font-size:14.5px;color:var(--ink-soft)}
+  @media (max-width:880px){.feats{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.feats{grid-template-columns:1fr}}
+
+  /* ===== étapes ===== */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+  .step{position:relative;padding:28px 22px;background:var(--sunken);border-radius:var(--radius)}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--fd);font-weight:800;font-size:40px;color:var(--brand-2);opacity:.45;line-height:1}
+  .step h3{font-family:var(--fa);font-weight:600;font-size:18px;margin:12px 0 6px}
+  .step p{font-size:14.5px;color:var(--ink-soft)}
+  @media (max-width:760px){.steps{grid-template-columns:1fr}}
+
+  /* ===== pricing ===== */
+  .price-wrap{display:flex;justify-content:center}
+  .price{position:relative;max-width:440px;width:100%;background:linear-gradient(165deg,var(--brand-d),#063527);color:#fff;border-radius:var(--radius-lg);padding:38px;box-shadow:var(--sh);overflow:hidden}
+  .price::after{content:"";position:absolute;top:-40%;right:-20%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(28,181,132,.4),transparent 70%)}
+  .price .tag{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;letter-spacing:.04em}
+  .price .amt{font-family:var(--fd);font-weight:800;font-size:54px;letter-spacing:-.02em;margin:16px 0 2px}
+  .price .amt span{font-size:18px;font-weight:600;opacity:.8}
+  .price ul{list-style:none;margin:22px 0;display:flex;flex-direction:column;gap:12px}
+  .price li{display:flex;gap:11px;align-items:flex-start;font-size:15px}
+  .price li .ok{color:var(--gold);font-weight:800;flex:none}
+  .price .btn{width:100%;background:#fff;color:var(--brand-d);box-shadow:none}
+  .price .fine{text-align:center;font-size:12.5px;opacity:.8;margin-top:12px}
+
+  /* ===== signup ===== */
+  #inscription{scroll-margin-top:80px}
+  .signup{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:40px;box-shadow:var(--sh)}
+  .signup h2{font-family:var(--fd);font-weight:800;font-size:30px;letter-spacing:-.02em;line-height:1.1}
+  .signup .pts{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .signup .pts div{display:flex;gap:11px;align-items:flex-start;color:var(--ink-soft);font-size:15px}
+  .signup .pts .ok{color:var(--brand);font-weight:800;flex:none}
+  .form label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin:12px 0 5px;letter-spacing:.02em}
+  .form input{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;font-family:var(--fb);font-size:15px;background:var(--bg);color:var(--ink);transition:border-color .12s}
+  .form input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-l)}
+  .frow{display:flex;gap:11px}.frow>div{flex:1}
   .form .btn{width:100%;margin-top:18px}
-  .msg{margin-top:14px;padding:12px 14px;border-radius:11px;font-size:14px;font-weight:500;display:none}
-  .msg.err{display:block;background:#fdeceb;color:#c0392b}
-  .ok-box{display:none;text-align:center;padding:10px}
-  .ok-box .big{font-family:var(--fd);font-weight:800;font-size:24px;color:var(--brand-d)}
-  /* download */
-  .stores{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-  .store{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 20px;text-decoration:none;min-width:200px}
-  .store.soon{opacity:.55;cursor:default}
+  .msg{margin-top:13px;padding:12px 15px;border-radius:12px;font-size:14px;font-weight:500;display:none}
+  .msg.err{display:block;background:#fdecea;color:#c0392b}
+  .ok-box{display:none;text-align:center;padding:14px}
+  .ok-box .big{font-family:var(--fd);font-weight:800;font-size:25px;color:var(--brand-d)}
+  @media (max-width:820px){.signup{grid-template-columns:1fr;padding:28px}}
+
+  /* ===== download ===== */
+  .stores{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .store{display:flex;align-items:center;gap:13px;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 22px;min-width:210px;transition:transform .14s}
+  .store:hover{transform:translateY(-2px)}
+  .store.soon{opacity:.5;pointer-events:none}
   .store .s1{font-size:11px;opacity:.8}.store .s2{font-family:var(--fa);font-weight:700;font-size:17px;margin-top:-2px}
-  footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--ink-soft);font-size:13px}
-  @media (max-width:820px){
-    .hero{grid-template-columns:1fr;gap:24px}.phone{order:-1}
-    .grid{grid-template-columns:1fr}#inscription{grid-template-columns:1fr;padding:28px}
-  }
+
+  /* ===== FAQ ===== */
+  .faq{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 20px;box-shadow:var(--sh-sm)}
+  summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:22px;color:var(--brand);font-weight:400;flex:none}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 0 18px;color:var(--ink-soft);font-size:14.5px}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;margin-top:30px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .foot .muted{color:var(--ink-soft);font-size:13.5px}
+  .foot a{color:var(--ink-soft);font-size:13.5px}
+  .foot a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-  <div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="6.2" ry="8" fill="#fff"/><circle cx="12" cy="13" r="3" fill="none" stroke="#0a5a42" stroke-width="2.6"/></svg></span>Ovix</div>
-  <a href="#inscription" class="btn cta">Créer mon compte</a>
+  <div class="brand"><span class="mark"><svg width="21" height="21" viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="6.2" ry="8" fill="#fff"/><circle cx="12" cy="13" r="3" fill="none" stroke="#0a5a42" stroke-width="2.6"/></svg></span>Ovix</div>
+  <nav class="nav-links">
+    <a class="lnk" href="#fonctionnalites">Fonctionnalités</a>
+    <a class="lnk" href="#tarif">Tarif</a>
+    <a class="lnk" href="#telecharger">Télécharger</a>
+    <a href="#inscription" class="btn">Créer mon compte</a>
+  </nav>
 </div></header>
 
-<main class="wrap">
-  <section class="hero">
+<main>
+  <!-- HERO -->
+  <section class="hero"><div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">L'aviculture connectée et performante</span>
-      <h1>Pilotez votre élevage avicole depuis votre téléphone.</h1>
-      <p class="lead">Production d'œufs, stocks d'aliments, finances, équipe et paie, abonnements : Ovix réunit toute la gestion de votre ferme dans une seule application, simple et claire.</p>
+      <span class="eyebrow">🐔 Gestion d'élevage avicole</span>
+      <h1>Toute votre ferme avicole, <span class="hl">dans votre poche</span>.</h1>
+      <p class="lead">Ovix réunit la production, les stocks, les finances, l'équipe et la paie dans une seule application claire et puissante, pensée pour les éleveurs d'Afrique de l'Ouest.</p>
       <div class="hero-cta">
-        <a href="#inscription" class="btn">Démarrer gratuitement</a>
-        <a href="#telecharger" class="btn sec">Télécharger l'app</a>
+        <a href="#inscription" class="btn lg">Démarrer gratuitement</a>
+        <a href="#fonctionnalites" class="btn sec lg">Découvrir Ovix</a>
       </div>
-      <div class="trust">✓ 14 jours d'essai gratuit &nbsp;·&nbsp; ✓ Sans engagement &nbsp;·&nbsp; ✓ 5 000 FCFA / mois ensuite</div>
+      <div class="trust">
+        <span><b>14 jours</b> offerts</span><span class="sep"></span>
+        <span>Sans engagement</span><span class="sep"></span>
+        <span>Paiement <b>Mobile Money</b></span>
+      </div>
     </div>
-    <div class="phone"><div class="screen">
-      <div class="top"><div class="k">Production du jour</div><div class="big">438 œufs</div><div class="k">Taux de ponte 87,6 % · Ferme PP</div></div>
-      <div class="body">
-        <div class="card"><span class="dot">🥚</span> Stock d'œufs : 3 240</div>
-        <div class="card"><span class="dot">📦</span> Maïs concassé — seuil atteint</div>
-        <div class="card"><span class="dot">💰</span> Solde du mois : 1 240 000 F</div>
-        <div class="card"><span class="dot">🔔</span> Rappel : vitamines 11:00</div>
-      </div>
-    </div></div>
-  </section>
+    <div class="phone-stage">
+      <div class="float a"><span class="d" style="background:var(--brand)">🥚</span> +438 œufs aujourd'hui</div>
+      <div class="float b"><span class="d" style="background:var(--amber)">🔔</span> Stock de maïs bas</div>
+      <div class="phone"><div class="screen">
+        <div class="ph-top">
+          <div class="row">Production du jour · Ferme ASORAS</div>
+          <div class="big">438 œufs</div>
+          <div class="row">Taux de ponte 87,6 %</div>
+          <div class="ph-chips">
+            <div><div class="k">Solde du mois</div><div class="v">1 240 000 F</div></div>
+            <div><div class="k">Œufs en stock</div><div class="v">3 240</div></div>
+          </div>
+        </div>
+        <div class="ph-body">
+          <div class="ph-card"><span class="ph-ic">📦</span><div><div>Maïs concassé</div><div class="muted">18 kg · seuil atteint</div></div></div>
+          <div class="ph-card"><span class="ph-ic">💰</span><div><div>Vente — 2 000 œufs</div><div class="muted">+300 000 F · reçu joint</div></div></div>
+          <div class="ph-card"><span class="ph-ic">👥</span><div><div>Fiche de paie — Koffi</div><div class="muted">Net 57 840 F</div></div></div>
+        </div>
+      </div></div>
+    </div>
+  </div></section>
 
-  <section>
-    <h2 class="sec-h">Tout l'élevage, bien en main</h2>
-    <p class="sec-sub">Les outils dont une ferme avicole a vraiment besoin, réunis.</p>
-    <div class="grid">
-      <div class="feat"><div class="ic">🥚</div><h3>Production & ventes</h3><p>Saisie quotidienne des œufs, taux de ponte, stock d'œufs (produits − vendus) et ventes notifiées à toute la ferme.</p></div>
-      <div class="feat"><div class="ic">📦</div><h3>Stocks & alertes</h3><p>Aliments, vitamines, équipements. Chaque retrait notifie l'équipe et déclenche une alerte sous le seuil.</p></div>
-      <div class="feat"><div class="ic">💰</div><h3>Finances</h3><p>Revenus et dépenses, justificatifs joints, rapport par période exportable en PDF.</p></div>
+  <!-- STATS -->
+  <div class="wrap"><div class="stats">
+    <div class="stat"><div class="n">14 j</div><div class="l">d'essai gratuit par ferme</div></div>
+    <div class="stat"><div class="n">5 000 F</div><div class="l">par mois et par ferme</div></div>
+    <div class="stat"><div class="n">6 modules</div><div class="l">toute la gestion réunie</div></div>
+    <div class="stat"><div class="n">∞ fermes</div><div class="l">gérez-en autant que besoin</div></div>
+  </div></div>
+
+  <!-- FONCTIONNALITÉS -->
+  <section id="fonctionnalites"><div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Fonctionnalités</span>
+      <h2>Tout l'élevage, parfaitement en main</h2>
+      <p>Les outils dont une ferme avicole a vraiment besoin, réunis dans une expérience simple.</p>
+    </div>
+    <div class="feats">
+      <div class="feat"><div class="ic">🥚</div><h3>Production & ventes</h3><p>Saisie quotidienne des œufs, taux de ponte, suivi du stock d'œufs et ventes notifiées à toute la ferme.</p></div>
+      <div class="feat"><div class="ic">📦</div><h3>Stocks & alertes</h3><p>Aliments, vitamines, équipements. Chaque retrait notifie l'équipe et alerte dès le seuil atteint.</p></div>
+      <div class="feat"><div class="ic">💰</div><h3>Finances</h3><p>Revenus, dépenses, justificatifs par photo, et rapport par période exportable en PDF.</p></div>
       <div class="feat"><div class="ic">👥</div><h3>Équipe & paie</h3><p>Comptes employés, fiches de paie avec calcul CNSS, masse salariale en un coup d'œil.</p></div>
       <div class="feat"><div class="ic">🔔</div><h3>Rappels</h3><p>Alimentation, vitamines, vaccins : des rappels qui sonnent même application fermée.</p></div>
       <div class="feat"><div class="ic">🏢</div><h3>Multi-fermes</h3><p>Gérez plusieurs fermes, chacune avec son équipe, ses rôles et son abonnement.</p></div>
     </div>
-  </section>
+  </div></section>
 
-  <section id="inscription">
+  <!-- ÉTAPES -->
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><span class="eyebrow">En 3 étapes</span><h2>De l'inscription à la gestion</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Créez votre compte</h3><p>Inscrivez-vous ici en une minute. Votre ferme démarre aussitôt avec 14 jours offerts.</p></div>
+      <div class="step"><h3>Installez l'application</h3><p>Téléchargez Ovix sur votre téléphone Android et connectez-vous avec vos identifiants.</p></div>
+      <div class="step"><h3>Pilotez au quotidien</h3><p>Saisissez, suivez et décidez : production, stocks, finances et équipe, tout est là.</p></div>
+    </div>
+  </div></section>
+
+  <!-- TARIF -->
+  <section id="tarif"><div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Tarif simple</span><h2>Un prix clair, par ferme</h2><p>Commencez gratuitement. Vous ne payez que si Ovix vous est utile.</p></div>
+    <div class="price-wrap"><div class="price">
+      <span class="tag">ESSAI 14 JOURS OFFERT</span>
+      <div class="amt">5 000 F<span> / mois / ferme</span></div>
+      <div style="opacity:.85;font-size:14px">Facturé par ferme. Trois fermes = 15 000 F / mois.</div>
+      <ul>
+        <li><span class="ok">✓</span> Tous les modules inclus, sans limite</li>
+        <li><span class="ok">✓</span> Équipe et employés illimités</li>
+        <li><span class="ok">✓</span> Rapports PDF et notifications</li>
+        <li><span class="ok">✓</span> Paiement Mobile Money &amp; carte (FedaPay)</li>
+      </ul>
+      <a href="#inscription" class="btn">Créer mon compte gratuit</a>
+      <div class="fine">Sans carte bancaire pour l'essai · résiliable à tout moment</div>
+    </div></div>
+  </div></section>
+
+  <!-- INSCRIPTION -->
+  <section id="inscription"><div class="wrap"><div class="signup">
     <div>
+      <span class="eyebrow">Inscription</span>
       <h2>Créez votre compte en 1 minute</h2>
       <div class="pts">
-        <div>✓ &nbsp;14 jours d'essai gratuit, sans carte bancaire</div>
-        <div>✓ &nbsp;Votre ferme est prête immédiatement</div>
-        <div>✓ &nbsp;Téléchargez l'app et connectez-vous avec vos identifiants</div>
+        <div><span class="ok">✓</span> 14 jours d'essai gratuit, sans carte bancaire</div>
+        <div><span class="ok">✓</span> Votre ferme est prête immédiatement</div>
+        <div><span class="ok">✓</span> Installez l'app et connectez-vous avec vos identifiants</div>
       </div>
     </div>
-    <div class="form">
-      <form id="signupForm" autocomplete="on">
-        <div class="row">
-          <div><label for="nom">Votre nom</label><input id="nom" name="nom" required placeholder="Dr SONON" /></div>
-          <div><label for="ferme">Nom de la ferme</label><input id="ferme" name="ferme" required placeholder="Ferme PP" /></div>
+    <div>
+      <form id="signupForm" class="form" autocomplete="on">
+        <div class="frow">
+          <div><label for="nom">Votre nom</label><input id="nom" name="nom" required placeholder="Votre nom complet" /></div>
+          <div><label for="ferme">Nom de la ferme</label><input id="ferme" name="ferme" required placeholder="Nom de votre ferme" /></div>
         </div>
-        <div class="row">
-          <div><label for="lieu">Ville</label><input id="lieu" name="lieu" placeholder="Cotonou" /></div>
-          <div><label for="poules">Nombre de poules</label><input id="poules" name="poules" type="number" min="0" placeholder="500" /></div>
+        <div class="frow">
+          <div><label for="lieu">Ville</label><input id="lieu" name="lieu" placeholder="Votre ville" /></div>
+          <div><label for="poules">Nombre de poules</label><input id="poules" name="poules" type="number" min="0" placeholder="ex. 500" /></div>
         </div>
         <label for="email">Email</label><input id="email" name="email" type="email" required placeholder="vous@ferme.bj" />
         <label for="password">Mot de passe</label><input id="password" name="password" type="password" required minlength="6" placeholder="6 caractères minimum" />
-        <button type="submit" class="btn" id="submitBtn">Créer mon compte gratuit</button>
+        <button type="submit" class="btn" id="submitBtn">Créer mon compte · 14 j gratuits</button>
         <div class="msg" id="msg"></div>
       </form>
       <div class="ok-box" id="okBox">
-        <div style="font-size:40px">🎉</div>
+        <div style="font-size:44px">🎉</div>
         <div class="big">Compte créé !</div>
-        <p style="color:var(--ink-soft);margin-top:6px">Votre essai gratuit a démarré. Téléchargez l'application et connectez-vous avec votre email et votre mot de passe.</p>
-        <a href="#telecharger" class="btn" style="margin-top:16px;display:inline-flex">Télécharger l'application</a>
+        <p style="color:var(--ink-soft);margin-top:7px">Votre essai gratuit a démarré. Installez l'application et connectez-vous avec votre email et votre mot de passe.</p>
+        <a href="#telecharger" class="btn" style="margin-top:18px;display:inline-flex">Télécharger l'application</a>
       </div>
     </div>
-  </section>
+  </div></div></section>
 
-  <section id="telecharger" style="text-align:center">
-    <h2 class="sec-h">Téléchargez Ovix</h2>
-    <p class="sec-sub">Créez d'abord votre compte, puis installez l'application pour vous connecter.</p>
+  <!-- TÉLÉCHARGER -->
+  <section id="telecharger"><div class="wrap sec-head" style="margin-bottom:0">
+    <span class="eyebrow">Téléchargement</span>
+    <h2>Installez Ovix sur votre téléphone</h2>
+    <p>Créez d'abord votre compte, puis installez l'application pour vous connecter.</p>
     <div class="stores">
-      <a href="/ovix.apk" class="store"><span style="font-size:24px">🤖</span><span><span class="s1">Télécharger pour</span><span class="s2">Android (APK)</span></span></a>
-      <span class="store soon"><span style="font-size:24px">▶</span><span><span class="s1">Bientôt sur</span><span class="s2">Google Play</span></span></span>
+      <a href="/ovix.apk" class="store"><span style="font-size:26px">🤖</span><span><span class="s1">Télécharger pour</span><span class="s2">Android (APK)</span></span></a>
+      <span class="store soon"><span style="font-size:26px">▶</span><span><span class="s1">Bientôt sur</span><span class="s2">Google Play</span></span></span>
     </div>
     <p style="color:var(--ink-soft);font-size:13px;margin-top:16px">Sur Android : ouvrez le fichier téléchargé et autorisez l'installation depuis cette source.</p>
-  </section>
+  </div></section>
+
+  <!-- FAQ -->
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Questions</span><h2>Vous vous demandez…</h2></div>
+    <div class="faq">
+      <details open><summary>Combien coûte Ovix ?</summary><p>Chaque ferme bénéficie de 14 jours d'essai gratuit, puis coûte 5 000 FCFA par mois. Si vous gérez plusieurs fermes, chacune a son propre abonnement.</p></details>
+      <details><summary>Comment je paie ?</summary><p>Directement dans l'application, par Mobile Money ou carte bancaire, via notre partenaire sécurisé FedaPay.</p></details>
+      <details><summary>Que se passe-t-il après les 14 jours ?</summary><p>L'accès à la ferme est mis en pause jusqu'au paiement. Vos données restent sauvegardées ; dès que vous réglez l'abonnement, tout est de nouveau accessible.</p></details>
+      <details><summary>Puis-je gérer plusieurs fermes ?</summary><p>Oui. Vous créez autant de fermes que vous voulez, et vous basculez de l'une à l'autre dans l'application. Chaque ferme a son équipe et son abonnement.</p></details>
+      <details><summary>Mes employés peuvent-ils l'utiliser ?</summary><p>Oui. Vous créez des comptes employés avec un accès limité (ni finances ni paie), et toute l'équipe est notifiée des mouvements de stock et des ventes.</p></details>
+    </div>
+  </div></section>
 </main>
 
-<footer class="wrap">
-  © 2026 Ovix — une solution IITECH SARL, Cotonou, Bénin. &nbsp;·&nbsp; L'aviculture connectée et performante.<br>
-  <a href="/confidentialite" style="color:var(--ink-soft)">Politique de confidentialité</a>
-</footer>
+<footer><div class="wrap foot">
+  <div class="brand" style="font-size:18px"><span class="mark" style="width:32px;height:32px"><svg width="18" height="18" viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="6.2" ry="8" fill="#fff"/><circle cx="12" cy="13" r="3" fill="none" stroke="#0a5a42" stroke-width="2.6"/></svg></span>Ovix</div>
+  <div class="muted">© 2026 Ovix — une solution ASORAS. L'aviculture connectée et performante.</div>
+  <a href="/confidentialite">Politique de confidentialité</a>
+</div></footer>
 
 <script>
-  var form = document.getElementById('signupForm');
-  var msg = document.getElementById('msg');
-  var btn = document.getElementById('submitBtn');
+  var form = document.getElementById('signupForm'), msg = document.getElementById('msg'), btn = document.getElementById('submitBtn');
   form.addEventListener('submit', function(e){
-    e.preventDefault();
-    msg.className = 'msg';
+    e.preventDefault(); msg.className = 'msg';
     btn.disabled = true; btn.textContent = 'Création…';
-    var data = {
-      nom: form.nom.value.trim(), ferme: form.ferme.value.trim(),
-      lieu: form.lieu.value.trim(), poules: form.poules.value || 0,
-      email: form.email.value.trim(), password: form.password.value
-    };
-    fetch('/api/auth/signup', {
-      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)
-    }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+    var data = { nom: form.nom.value.trim(), ferme: form.ferme.value.trim(), lieu: form.lieu.value.trim(),
+      poules: form.poules.value || 0, email: form.email.value.trim(), password: form.password.value };
+    fetch('/api/auth/signup', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) })
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
       .then(function(res){
-        if(!res.ok){ throw new Error(res.j.error || 'Erreur, réessayez'); }
-        document.getElementById('okBox').style.display = 'block';
-        form.style.display = 'none';
+        if(!res.ok) throw new Error(res.j.error || 'Erreur, réessayez');
+        document.getElementById('okBox').style.display = 'block'; form.style.display = 'none';
+        document.getElementById('okBox').scrollIntoView({behavior:'smooth', block:'center'});
       })
       .catch(function(err){ msg.className='msg err'; msg.textContent = err.message; })
-      .finally(function(){ btn.disabled = false; btn.textContent = 'Créer mon compte gratuit'; });
+      .finally(function(){ btn.disabled = false; btn.textContent = 'Créer mon compte · 14 j gratuits'; });
   });
 </script>
 </body>
